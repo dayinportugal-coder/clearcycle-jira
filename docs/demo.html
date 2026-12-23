@@ -287,7 +287,52 @@
         "Fix timezone offset rounding for UTC+05:30 calendars",
         "Reduce cold-start memory footprint on Node 24 runtime",
         "Add read-only RBAC guard to project analytics resolver",
-        "Surface reopened issue badges in status breakdown view"
+        "Surface reopened issue badges in status breakdown view",
+        "Add bulk CSV export streaming for multi-quarter reports",
+        "Cache sprint velocity aggregates per board",
+        "Fix stale JQL filter results after issue move",
+        "Add retry jitter to Forge async event consumer",
+        "Localize date pickers for de-DE and fr-FR",
+        "Validate workflow scheme before status mapping save",
+        "Debounce dashboard gadget resize re-renders",
+        "Expose median cycle time via REST resolver",
+        "Fix duplicate transition events on bulk edit",
+        "Add percentile toggle (P50/P85/P95) to charts",
+        "Paginate project list for sites with 500+ projects",
+        "Fix assignee avatar fallback for deactivated users",
+        "Add dark mode tokens to issue panel",
+        "Trim payload size of status history API response",
+        "Handle issue keys renamed after project move",
+        "Add business hours editor validation messages",
+        "Fix weekend exclusion for Friday-Saturday calendars",
+        "Add sprint scope change markers to timeline",
+        "Lazy-load issue panel history beyond 90 days",
+        "Instrument resolver latency with structured logs",
+        "Fix CSV column order for status breakdown export",
+        "Add empty-state guidance for new projects",
+        "Respect Jira site timezone in gadget headers",
+        "Cap changelog fetch concurrency to avoid 429s",
+        "Add unit tests for reopen counter edge cases",
+        "Fix rounding drift in calendar hour totals",
+        "Support team-managed project status categories",
+        "Add filter by issue type to bottleneck view",
+        "Remove deprecated Forge UI kit 1 components",
+        "Fix flaky snapshot test in admin settings page",
+        "Add accessible labels to chart legend toggles",
+        "Improve error toast copy for permission failures",
+        "Precompute weekly throughput for long sprints",
+        "Add export of aging WIP to spreadsheet",
+        "Fix sort stability on equal cycle times",
+        "Support excluded statuses per project",
+        "Add keyboard focus trap to settings modal",
+        "Reduce bundle size of analytics custom UI",
+        "Fix midnight boundary bug in business minutes",
+        "Add tooltip explaining business vs calendar time",
+        "Backfill status history for imported issues",
+        "Fix gadget config not persisting on refresh",
+        "Add health check for storage quota usage",
+        "Harden input sanitization in search filter",
+        "Document resolver contracts for analytics API"
       ];
 
       // Deterministic PRNG for realistic, reproducible B2B engineering sprint dataset
@@ -303,7 +348,7 @@
       for (let i = 1; i <= 60; i++) {
         const key = "CORE-" + (400 + i);
         const type = i % 5 === 0 ? "Bug" : i % 9 === 0 ? "Spike" : i % 3 === 0 ? "Task" : "Story";
-        const summary = SUMMARIES[(i - 1) % SUMMARIES.length] + (i > 15 ? " (#" + i + ")" : "");
+        const summary = SUMMARIES[(i - 1) % SUMMARIES.length];
         const assignee = ASSIGNEES[(i - 1) % ASSIGNEES.length];
         const daysAgo = Math.floor(rand() * 88) + 1;
         const isDone = i <= 46;
