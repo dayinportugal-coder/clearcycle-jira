@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — ClearCycle for Jira Cloud</title>
+  <meta name="description" content="Written support and troubleshooting for ClearCycle for Jira Cloud.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html" aria-current="page">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    
+    <h1>Support</h1>
+    <p class="lead">Need help configuring Cycle Time statuses, business calendars, or JQL filters? Reach us by email or GitHub Issues.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Email Support (Written Only)</h3>
+        <p>Email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> with your Jira Cloud site name (optional), app version, and a short description of the issue. Target response: within 2 business days (Mon&ndash;Fri).</p>
+      </div>
+      <div class="card">
+        <h3>Bug Reports &amp; Feature Requests</h3>
+        <p>Open an issue at <a href="https://github.com/dayinportugal-coder/clearcycle-jira/issues">github.com/dayinportugal-coder/clearcycle-jira/issues</a>.</p>
+      </div>
+    </div>
+
+    <h2>Common Questions</h2>
+    <h3>Why does Cycle Time show "&mdash;" on some issues?</h3>
+    <p>Issues that have never entered one of your configured <em>Cycle Start Statuses</em> (default: <code>In Progress</code>, <code>In Development</code>, <code>Doing</code>) and are not yet completed do not have a Cycle Time yet. Their Lead Time is still tracked from creation.</p>
+
+    <h3>Why do Business Hours differ from Calendar Hours?</h3>
+    <p>Calendar Hours count 24 hours per day including weekends. Business Hours count only your configured working window (default Mon&ndash;Fri, 09:00&ndash;18:00 UTC) and exclude listed holiday dates.</p>
+
+    <h3>Does ClearCycle modify my Jira issues?</h3>
+    <p>No. ClearCycle only requests <code>read:jira-work</code> and <code>storage:app</code>. It never edits issues, adds comments, or changes labels.</p>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

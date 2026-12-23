@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dayinportugal-coder.github.io/clearcycle-jira/sitemap.xml

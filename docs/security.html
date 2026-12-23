@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security & Data Residency — ClearCycle for Jira Cloud</title>
+  <meta name="description" content="Security architecture and data residency for ClearCycle for Jira Cloud.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html" aria-current="page">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    
+    <span class="badge">100% Runs on Atlassian</span>
+    <h1>Security &amp; Data Residency</h1>
+    <p class="lead">ClearCycle is architected from the ground up with least-privilege permissions and zero external egress.</p>
+
+    <h2>Architecture</h2>
+    <ul>
+      <li><strong>Platform:</strong> Atlassian Forge (<code>nodejs24.x</code> runtime, native UI Kit rendering).</li>
+      <li><strong>Network egress:</strong> None. <code>manifest.yml</code> declares zero external fetch permissions.</li>
+      <li><strong>Authentication &amp; Authorization:</strong> All Jira REST API calls execute with <code>api.asUser()</code>, respecting each Jira user's existing project and issue permissions.</li>
+    </ul>
+
+    <h2>Minimal OAuth Scopes</h2>
+    <table>
+      <thead><tr><th>Scope</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>read:jira-work</code></td><td>Read issue metadata, status changelogs, and execute project JQL queries to compute metrics. ClearCycle never modifies, creates, or deletes Jira issues.</td></tr>
+        <tr><td><code>storage:app</code></td><td>Persist project-level Cycle Start/End status mappings and business-hour holiday dates in Atlassian Forge Storage.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Data Residency &amp; Vulnerability Disclosure</h2>
+    <p>Because ClearCycle uses only Atlassian Forge compute and Forge Storage with no external backend, your data stays within Atlassian's cloud boundaries and inherits Atlassian Forge data residency controls.</p>
+    <p>To report a security issue, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> with details. We acknowledge written reports within 2 business days.</p>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

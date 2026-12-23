@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — ClearCycle for Jira Cloud</title>
+  <meta name="description" content="Privacy Policy for ClearCycle for Jira Cloud.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    
+    <h1>Privacy Policy</h1>
+    <p><em>Effective date: December 23, 2026</em></p>
+    <p>ClearCycle for Jira Cloud is developed and maintained by <strong>Pedro Carvalho</strong> (operating as <strong>Day in Portugal</strong>). Contact: <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+
+    <h2>1. Zero External Data Transmission</h2>
+    <p>ClearCycle runs 100% on Atlassian Forge (<strong>Runs on Atlassian</strong>). The app makes zero external network requests, uses zero third-party analytics or tracking scripts, and never sends Jira issue data outside Atlassian's cloud infrastructure.</p>
+
+    <h2>2. Data Accessed &amp; Stored</h2>
+    <ul>
+      <li><strong>Read-only Jira data (<code>read:jira-work</code>):</strong> Issue keys, summaries, issue types, priorities, assignee display names, creation timestamps, current statuses, and status changelogs are read on demand to compute Time in Status, Cycle Time, Lead Time, and bottlenecks. Issue contents are not persisted outside Jira.</li>
+      <li><strong>App configuration (<code>storage:app</code>):</strong> Project-level settings (cycle start/end status names, excluded bottleneck statuses, default calculation mode, and holiday dates) are stored in Atlassian Forge Key-Value Storage inside your Atlassian cloud environment.</li>
+    </ul>
+
+    <h2>3. Data Retention &amp; Deletion</h2>
+    <p>Configuration data remains in your Atlassian Forge Storage only while the app is installed. Uninstalling ClearCycle from your Jira Cloud site removes access immediately and Atlassian purges Forge Storage per Atlassian's app data retention lifecycle.</p>
+
+    <h2>4. Your Rights (GDPR &amp; Privacy Requests)</h2>
+    <p>Because ClearCycle stores no personal data on external servers, all Jira user data remains under your organization's Atlassian Cloud administration. For any privacy inquiry or data request, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time in Status, Cycle Time & Bottlenecks — ClearCycle for Jira Cloud</title>
+  <meta name="description" content="Measure exact time in status, P50/P85 cycle time, lead time, and workflow bottlenecks in Jira Cloud — 100% Runs on Atlassian.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <span class="badge">Runs on Atlassian &middot; Zero External Egress</span>
+    <h1>See where Jira issues actually stall.</h1>
+    <p class="lead">
+      ClearCycle reads your existing Jira issue changelogs to calculate exact Time in Status, P50/P85 Cycle Time, Lead Time, and workflow bottlenecks — in business hours or calendar hours, with one-click CSV export.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="demo.html">Open Interactive Demo</a>
+      <a class="btn" href="docs.html">Read Documentation</a>
+    </div>
+
+    <div class="trust-strip">
+      <div><strong>Read-only Jira scope:</strong> <code>read:jira-work</code> + <code>storage:app</code></div>
+      <div><strong>Zero external servers:</strong> 100% Atlassian Forge</div>
+      <div><strong>Retroactive:</strong> works on historical issues on day one</div>
+    </div>
+
+    <h2>Built for engineering and delivery leads</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Time in Status (Multi-Reopen Accurate)</h3>
+        <p>Replays full Jira status changelogs and sums repeated visits accurately when issues bounce back from QA or Done.</p>
+      </div>
+      <div class="card">
+        <h3>P50 &amp; P85 Cycle and Lead Time</h3>
+        <p>Configure which statuses start and finish your cycle. Track median (P50) and 85th-percentile (P85) delivery times instead of noisy averages alone.</p>
+      </div>
+      <div class="card">
+        <h3>Automatic Bottleneck Detection</h3>
+        <p>Ranks active workflow states by total time consumed, excluding Backlog and Done so real handoff delays stand out immediately.</p>
+      </div>
+      <div class="card">
+        <h3>Business Hours vs Calendar Hours</h3>
+        <p>Switch between 24/7 calendar time and your team's working schedule (weekdays, start/end hours, timezone offset, and holidays).</p>
+      </div>
+      <div class="card">
+        <h3>Issue Panel, Project Page &amp; Gadget</h3>
+        <p>Inspect per-status durations directly on any Jira issue, analyze filtered sprints on the Project Page, or pin bottlenecks to a Jira Dashboard.</p>
+      </div>
+      <div class="card">
+        <h3>One-Click RFC 4180 CSV Export</h3>
+        <p>Export per-issue cycle time, lead time, reopen counts, and every status column cleanly to Excel or Google Sheets with formula-injection protection.</p>
+      </div>
+    </div>
+
+    <h2>Simple, predictable pricing</h2>
+    <p>Free for small teams up to 10 users. Paid plans scale transparently through Atlassian Marketplace billing (shown in euros; billed by Atlassian in USD at the configured tier equivalent).</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Jira Cloud User Tier</th>
+          <th>Monthly Price</th>
+          <th>Annual Price (10&times; Monthly)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Up to 10 users</td><td><strong>Free (&euro;0)</strong></td><td><strong>Free (&euro;0)</strong></td></tr>
+        <tr><td>11 &ndash; 100 users</td><td><strong>&euro;1.50</strong> / user / month</td><td><strong>&euro;15.00</strong> / user / year</td></tr>
+        <tr><td>101 &ndash; 250 users</td><td><strong>&euro;1.20</strong> / user / month</td><td><strong>&euro;12.00</strong> / user / year</td></tr>
+        <tr><td>251 &ndash; 1,000 users</td><td><strong>&euro;0.75</strong> / user / month</td><td><strong>&euro;7.50</strong> / user / year</td></tr>
+        <tr><td>1,001+ users</td><td><strong>&euro;0.35</strong> / user / month</td><td><strong>&euro;3.50</strong> / user / year</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Try it right now without installing anything:</strong> explore the <a href="demo.html">interactive ClearCycle demo</a> with 60 realistic engineering issues, live Business/Calendar toggling, filters, and working CSV download.
+    </div>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

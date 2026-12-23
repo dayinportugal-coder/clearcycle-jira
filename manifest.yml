@@ -1,0 +1,47 @@
+modules:
+  jira:issueContext:
+    - key: clearcycle-issue-context
+      resource: issue-context-ui
+      render: native
+      resolver:
+        function: clearcycle-resolver
+      title: ClearCycle
+      label: Cycle & Status Time
+  jira:projectPage:
+    - key: clearcycle-project-page
+      resource: project-page-ui
+      render: native
+      resolver:
+        function: clearcycle-resolver
+      title: ClearCycle
+  jira:dashboardGadget:
+    - key: clearcycle-dashboard-gadget
+      title: ClearCycle Bottlenecks & Cycle Time
+      description: Live P50/P85 cycle time, lead time, and workflow bottleneck detection for Jira Cloud.
+      thumbnail: resource:clearcycle-assets;clearcycle-icon.svg
+      resource: dashboard-gadget-ui
+      render: native
+      resolver:
+        function: clearcycle-resolver
+  function:
+    - key: clearcycle-resolver
+      handler: index.handler
+resources:
+  - key: issue-context-ui
+    path: src/frontend/issueContext.tsx
+  - key: project-page-ui
+    path: src/frontend/projectPage.tsx
+  - key: dashboard-gadget-ui
+    path: src/frontend/dashboardGadget.tsx
+  - key: clearcycle-assets
+    path: static/assets
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+app:
+  licensing:
+    enabled: true
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000

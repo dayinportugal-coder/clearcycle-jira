@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Demo — ClearCycle for Jira Cloud</title>
+  <meta name="description" content="Explore ClearCycle for Jira Cloud: interactive Time in Status, P50/P85 Cycle Time, Lead Time, Workflow Bottlenecks, Issue Panel, and CSV export.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { background: #f1f2f4; }
+    .demo-shell { max-width: 1220px; margin: 0 auto; padding: 20px 20px 48px; }
+    .jira-chrome {
+      background: #ffffff;
+      border: 1px solid #dcdfe4;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(9, 30, 66, 0.06);
+    }
+    .jira-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid #dcdfe4;
+      background: #ffffff;
+    }
+    .jira-title-group { display: flex; align-items: center; gap: 10px; }
+    .app-icon {
+      width: 30px; height: 30px; border-radius: 6px;
+      background: #0052cc; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .jira-title { font-size: 16px; font-weight: 700; color: #172b4d; margin: 0; line-height: 1.2; }
+    .jira-sub { font-size: 12.5px; color: #626f86; margin: 2px 0 0; }
+    .controls-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .segmented {
+      display: inline-flex;
+      background: #f1f2f4;
+      border: 1px solid #dcdfe4;
+      border-radius: 5px;
+      padding: 2px;
+    }
+    .segmented button {
+      border: none; background: transparent; color: #44546f;
+      font-size: 12.5px; font-weight: 600; padding: 6px 11px; border-radius: 4px;
+      cursor: pointer; font-family: inherit;
+    }
+    .segmented button.active {
+      background: #ffffff; color: #0c66e4;
+      box-shadow: 0 1px 2px rgba(9, 30, 66, 0.1);
+    }
+    .btn-sm {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 4px; font-size: 13px; font-weight: 600;
+      border: 1px solid #dcdfe4; background: #ffffff; color: #172b4d;
+      cursor: pointer; font-family: inherit;
+    }
+    .btn-sm.primary { background: #0c66e4; border-color: #0c66e4; color: #ffffff; }
+    .btn-sm.primary:hover { background: #0055cc; }
+    .btn-sm:hover { background: #f7f8f9; }
+    .btn-sm.primary:hover { background: #0055cc; }
+
+    .view-tabs {
+      display: flex; flex-wrap: wrap; gap: 4px;
+      padding: 0 20px; border-bottom: 1px solid #dcdfe4; background: #fafbfc;
+    }
+    .view-tab {
+      border: none; background: transparent; padding: 11px 14px;
+      font-size: 13.5px; font-weight: 600; color: #44546f;
+      border-bottom: 2px solid transparent; cursor: pointer; font-family: inherit;
+      margin-bottom: -1px;
+    }
+    .view-tab:hover { color: #172b4d; }
+    .view-tab.active { color: #0c66e4; border-bottom-color: #0c66e4; }
+
+    .panel-body { padding: 20px; }
+
+    .bottleneck-banner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      background: #fff7d6; border: 1px solid #f5cd47; border-left: 4px solid #e2b203;
+      border-radius: 5px; padding: 11px 15px; margin-bottom: 18px;
+      font-size: 13.5px; color: #533f04;
+    }
+    .bottleneck-banner strong { color: #172b4d; }
+
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: #f7f8f9; border: 1px solid #dcdfe4; border-radius: 6px; padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: #626f86; margin-bottom: 5px;
+    }
+    .kpi-value { font-size: 24px; font-weight: 700; color: #172b4d; line-height: 1.2; }
+    .kpi-meta { font-size: 12px; color: #626f86; margin-top: 4px; }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 16px; padding: 12px 14px;
+      background: #f7f8f9; border: 1px solid #dcdfe4; border-radius: 6px;
+    }
+    .filter-bar input, .filter-bar select {
+      height: 34px; padding: 0 10px; border: 1px solid #c1c7d0; border-radius: 4px;
+      font-size: 13px; color: #172b4d; background: #ffffff; font-family: inherit;
+    }
+    .filter-bar input { flex: 1; min-width: 220px; }
+    .filter-count { margin-left: auto; font-size: 12.5px; color: #626f86; font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid #dcdfe4; border-radius: 6px; }
+    table.data-table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; }
+    table.data-table th {
+      background: #f7f8f9; color: #44546f; font-size: 11.5px; text-transform: uppercase;
+      letter-spacing: 0.03em; padding: 9px 11px; border-bottom: 1px solid #dcdfe4;
+      white-space: nowrap; cursor: pointer; user-select: none;
+    }
+    table.data-table th:hover { color: #0c66e4; }
+    table.data-table td { padding: 9px 11px; border-bottom: 1px solid #ebecf0; vertical-align: middle; }
+    table.data-table tbody tr:hover { background: #f7f8f9; cursor: pointer; }
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+    .key-link { color: #0c66e4; font-weight: 600; font-family: var(--mono); font-size: 12.5px; }
+    .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .lozenge {
+      display: inline-block; padding: 2px 7px; border-radius: 3px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .loz-default { background: #e9ebee; color: #44546f; }
+    .loz-inprogress { background: #e9f2ff; color: #0055cc; }
+    .loz-review { background: #fff7d6; color: #7f5f01; }
+    .loz-qa { background: #f3f0ff; color: #5e4db2; }
+    .loz-done { background: #dcfff1; color: #216e4e; }
+    .loz-bottleneck { background: #ffeceb; color: #ae2e24; }
+
+    /* Status Breakdown Bars */
+    .breakdown-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+    .bar-row {
+      background: #ffffff; border: 1px solid #dcdfe4; border-radius: 6px; padding: 13px 16px;
+    }
+    .bar-row.is-bottleneck { border-color: #f87168; background: #fffafa; }
+    .bar-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 8px; gap: 12px; flex-wrap: wrap;
+    }
+    .bar-metrics { font-size: 12.5px; color: #44546f; display: flex; gap: 16px; flex-wrap: wrap; }
+    .bar-track { height: 10px; background: #ebecf0; border-radius: 5px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 5px; background: #0c66e4; transition: width 0.2s ease; }
+    .bar-row.is-bottleneck .bar-fill { background: #c9372c; }
+    .bar-row.is-excluded .bar-fill { background: #8590a2; }
+
+    /* Issue Panel Split View */
+    .issue-split { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: start; }
+    .issue-card {
+      background: #ffffff; border: 1px solid #dcdfe4; border-radius: 6px; padding: 18px;
+    }
+    .issue-panel-box {
+      background: #fafbfc; border: 1px solid #dcdfe4; border-radius: 6px; padding: 16px;
+    }
+    .issue-panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #dcdfe4;
+    }
+    .panel-stat-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 0; font-size: 13.5px; border-bottom: 1px solid #ebecf0;
+    }
+    .panel-stat-row:last-child { border-bottom: none; }
+    .timeline { margin-top: 14px; border-left: 2px solid #dcdfe4; padding-left: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .timeline-item { font-size: 13px; color: #44546f; }
+    .timeline-item strong { color: #172b4d; }
+
+    /* Dashboard Gadget Preview */
+    .gadget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .gadget-card {
+      background: #ffffff; border: 1px solid #dcdfe4; border-radius: 6px; overflow: hidden;
+    }
+    .gadget-head {
+      background: #f7f8f9; border-bottom: 1px solid #dcdfe4; padding: 11px 15px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13.5px; font-weight: 700; color: #172b4d;
+    }
+    .gadget-body { padding: 16px; }
+    .gadget-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .gadget-mini {
+      background: #f7f8f9; border: 1px solid #ebecf0; border-radius: 5px; padding: 10px 12px;
+    }
+    .gadget-mini .lbl { font-size: 11px; color: #626f86; font-weight: 700; text-transform: uppercase; }
+    .gadget-mini .val { font-size: 18px; font-weight: 700; color: #172b4d; margin-top: 2px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #172b4d; color: #ffffff;
+      padding: 10px 16px; border-radius: 5px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 4px 12px rgba(9, 30, 66, 0.25); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .issue-split, .gadget-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Interactive Demo</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html" aria-current="page">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="demo-shell">
+    <div class="jira-chrome">
+      <div class="jira-topbar">
+        <div class="jira-title-group">
+          <span class="app-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M46.5 28.5A15 15 0 1 0 43.2 42.2" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+              <path d="M41.5 23.5l5.5 5.5 4.2-6.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="23" y="34" width="4.5" height="9" rx="1.8" fill="#36B37E"/>
+              <rect x="30" y="29" width="4.5" height="14" rx="1.8" fill="#36B37E"/>
+              <rect x="37" y="32" width="4.5" height="11" rx="1.8" fill="#ABF5D1"/>
+            </svg>
+          </span>
+          <div>
+            <h1 class="jira-title">ClearCycle &middot; Project CORE (Platform Engineering)</h1>
+            <p class="jira-sub">Simulated Jira Cloud workspace &middot; 60 issues across 6 workflow statuses &middot; 100% client-side demo</p>
+          </div>
+        </div>
+        <div class="controls-right">
+          <div class="segmented" role="group" aria-label="Time calculation mode">
+            <button id="mode-business" class="active" type="button">Business Hours (9&ndash;18)</button>
+            <button id="mode-calendar" type="button">Calendar Hours (24/7)</button>
+          </div>
+          <button id="export-csv-btn" class="btn-sm primary" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="project" role="tab" aria-selected="true">Project Cycle &amp; Bottlenecks</button>
+        <button class="view-tab" data-view="breakdown" role="tab" aria-selected="false">Status Breakdown</button>
+        <button class="view-tab" data-view="issue" role="tab" aria-selected="false">Issue Panel View</button>
+        <button class="view-tab" data-view="gadget" role="tab" aria-selected="false">Dashboard Gadget</button>
+      </div>
+
+      <div class="panel-body" id="app-root"></div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STATUSES = ["Backlog", "Selected for Dev", "In Progress", "In Review", "QA Testing", "Done"];
+      const EXCLUDED = new Set(["Backlog", "Selected for Dev", "Done"]);
+      const TYPES = ["Story", "Bug", "Task", "Spike"];
+      const ASSIGNEES = ["Ana Silva", "Marco Costa", "Sofia Mendes", "Tiago Ferreira", "Elena Novak", "Lucas Weber"];
+      const SUMMARIES = [
+        "Migrate OAuth refresh token rotation to Forge KVS",
+        "Fix webhook retry backoff on 429 rate limits",
+        "Add pagination cursor to audit log search endpoint",
+        "Eliminate N+1 query in billing invoice summary",
+        "Support custom holiday calendars in project settings",
+        "Harden CSV export against spreadsheet formula injection",
+        "Upgrade PostgreSQL connection pooler to v1.23",
+        "Resolve race condition in concurrent webhook delivery",
+        "Add SAML SSO metadata XML validation on upload",
+        "Optimize changelog parser for issues with 200+ transitions",
+        "Implement keyboard shortcuts for sprint triage board",
+        "Fix timezone offset rounding for UTC+05:30 calendars",
+        "Reduce cold-start memory footprint on Node 24 runtime",
+        "Add read-only RBAC guard to project analytics resolver",
+        "Surface reopened issue badges in status breakdown view"
+      ];
+
+      // Deterministic PRNG for realistic, reproducible B2B engineering sprint dataset
+      let seed = 4219;
+      function rand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+      function pick(arr) { return arr[Math.floor(rand() * arr.length)]; }
+
+      // Generate 60 realistic issues with exact business & calendar minutes per status
+      const ISSUES = [];
+      for (let i = 1; i <= 60; i++) {
+        const key = "CORE-" + (400 + i);
+        const type = i % 5 === 0 ? "Bug" : i % 9 === 0 ? "Spike" : i % 3 === 0 ? "Task" : "Story";
+        const summary = SUMMARIES[(i - 1) % SUMMARIES.length] + (i > 15 ? " (#" + i + ")" : "");
+        const assignee = ASSIGNEES[(i - 1) % ASSIGNEES.length];
+        const daysAgo = Math.floor(rand() * 88) + 1;
+        const isDone = i <= 46;
+        const currentStatus = isDone ? "Done" : pick(["In Progress", "In Review", "QA Testing", "Selected for Dev"]);
+        const reopens = isDone && rand() < 0.22 ? (rand() < 0.3 ? 2 : 1) : 0;
+
+        // Realistic engineering durations (business minutes, 1 business day = 540 min)
+        // Intentionally make "In Review" the clear team bottleneck (~38-42% of active flow)
+        const backlogBiz = Math.round(180 + rand() * 1620);
+        const selectedBiz = Math.round(90 + rand() * 480);
+        const inProgBiz = Math.round(240 + rand() * 980 + (type === "Story" ? 240 : 0) + reopens * 180);
+        const inRevBiz = Math.round(420 + rand() * 1280 + reopens * 210);
+        const qaBiz = Math.round(150 + rand() * 540 + reopens * 140);
+
+        const timeInStatus = {};
+        const addStatus = (name, bizMin, visits) => {
+          // Calendar hours ~2.6x-3.3x business hours (nights + weekends)
+          const mult = 2.6 + rand() * 0.7;
+          timeInStatus[name] = {
+            status: name,
+            businessMinutes: bizMin,
+            calendarMinutes: Math.round(bizMin * mult),
+            visits: visits || 1,
+          };
+        };
+
+        addStatus("Backlog", backlogBiz, 1);
+        addStatus("Selected for Dev", selectedBiz, 1);
+        if (currentStatus !== "Selected for Dev") {
+          addStatus("In Progress", inProgBiz, 1 + reopens);
+        }
+        if (isDone || currentStatus === "In Review" || currentStatus === "QA Testing") {
+          addStatus("In Review", inRevBiz, 1 + (reopens > 0 ? 1 : 0));
+        }
+        if (isDone || currentStatus === "QA Testing") {
+          addStatus("QA Testing", qaBiz, 1 + reopens);
+        }
+        if (isDone) {
+          addStatus("Done", Math.round(60 + rand() * 600), 1);
+        }
+
+        const sumBiz = (names) => names.reduce((acc, n) => acc + (timeInStatus[n]?.businessMinutes || 0), 0);
+        const sumCal = (names) => names.reduce((acc, n) => acc + (timeInStatus[n]?.calendarMinutes || 0), 0);
+
+        const activeNames = ["In Progress", "In Review", "QA Testing"];
+        const hasCycle = Boolean(timeInStatus["In Progress"]);
+        const cycleBiz = hasCycle ? sumBiz(activeNames) : null;
+        const cycleCal = hasCycle ? sumCal(activeNames) : null;
+        const leadBiz = sumBiz(["Backlog", "Selected for Dev", ...activeNames]);
+        const leadCal = sumCal(["Backlog", "Selected for Dev", ...activeNames]);
+
+        ISSUES.push({
+          issueKey: key,
+          summary,
+          issueType: type,
+          assignee,
+          daysAgo,
+          currentStatus,
+          isCompleted: isDone,
+          reopenCount: reopens,
+          timeInStatus,
+          cycleTimeBusinessMinutes: cycleBiz,
+          cycleTimeCalendarMinutes: cycleCal,
+          leadTimeBusinessMinutes: leadBiz,
+          leadTimeCalendarMinutes: leadCal,
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const state = {
+        view: ["project", "breakdown", "issue", "gadget"].includes(params.get("view")) ? params.get("view") : "project",
+        mode: params.get("mode") === "calendar" ? "calendar" : "business",
+        search: "",
+        issueType: "ALL",
+        status: "ALL",
+        days: 90,
+        sortKey: "cycle",
+        sortDir: "desc",
+        selectedIssueKey: ISSUES[2].issueKey,
+      };
+
+      function formatDuration(mins, mode) {
+        if (mins === null || mins === undefined || !Number.isFinite(mins)) return "—";
+        const m = Math.round(mins);
+        if (m <= 0) return "0m";
+        const minsPerDay = mode === "calendar" ? 1440 : 540;
+        const d = Math.floor(m / minsPerDay);
+        const rem = m % minsPerDay;
+        const h = Math.floor(rem / 60);
+        const mm = rem % 60;
+        const out = [];
+        if (d > 0) out.push(d + "d");
+        if (h > 0) out.push(h + "h");
+        if (d === 0 && mm > 0) out.push(mm + "m");
+        return out.join(" ") || "0m";
+      }
+
+      function percentile(vals, p) {
+        const arr = vals.filter((v) => typeof v === "number" && Number.isFinite(v)).sort((a, b) => a - b);
+        if (!arr.length) return 0;
+        if (arr.length === 1) return arr[0];
+        const idx = (p / 100) * (arr.length - 1);
+        const lo = Math.floor(idx), hi = Math.ceil(idx);
+        return lo === hi ? arr[lo] : arr[lo] + (idx - lo) * (arr[hi] - arr[lo]);
+      }
+
+      function avg(vals) {
+        const arr = vals.filter((v) => typeof v === "number" && Number.isFinite(v));
+        return arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+      }
+
+      function statusClass(status, isBottleneck) {
+        if (isBottleneck) return "loz-bottleneck";
+        if (status === "Done") return "loz-done";
+        if (status === "In Progress") return "loz-inprogress";
+        if (status === "In Review") return "loz-review";
+        if (status === "QA Testing") return "loz-qa";
+        return "loz-default";
+      }
+
+      function getFilteredIssues() {
+        const q = state.search.trim().toLowerCase();
+        return ISSUES.filter((it) => {
+          if (it.daysAgo > state.days) return false;
+          if (state.issueType !== "ALL" && it.issueType !== state.issueType) return false;
+          if (state.status !== "ALL" && it.currentStatus !== state.status) return false;
+          if (q && !(it.issueKey.toLowerCase().includes(q) || it.summary.toLowerCase().includes(q) || it.assignee.toLowerCase().includes(q))) {
+            return false;
+          }
+          return true;
+        });
+      }
+
+      function computeAggregates(list) {
+        const isCal = state.mode === "calendar";
+        const tField = isCal ? "calendarMinutes" : "businessMinutes";
+        const cField = isCal ? "cycleTimeCalendarMinutes" : "cycleTimeBusinessMinutes";
+        const lField = isCal ? "leadTimeCalendarMinutes" : "leadTimeBusinessMinutes";
+
+        const completed = list.filter((i) => i.isCompleted);
+        const src = completed.length ? completed : list;
+        const cycleVals = src.map((i) => i[cField]).filter((v) => typeof v === "number");
+        const leadVals = src.map((i) => i[lField]).filter((v) => typeof v === "number");
+
+        const stMap = {};
+        for (const it of list) {
+          for (const [name, entry] of Object.entries(it.timeInStatus)) {
+            if (!stMap[name]) {
+              stMap[name] = { status: name, vals: [], total: 0, visits: 0, count: 0, excluded: EXCLUDED.has(name) };
+            }
+            stMap[name].vals.push(entry[tField]);
+            stMap[name].total += entry[tField];
+            stMap[name].visits += entry.visits;
+            stMap[name].count += 1;
+          }
+        }
+        const activeTotal = Object.values(stMap).filter((s) => !s.excluded).reduce((a, s) => a + s.total, 0);
+        const breakdown = Object.values(stMap).map((s) => ({
+          status: s.status,
+          count: s.count,
+          visits: s.visits,
+          total: s.total,
+          avg: avg(s.vals),
+          p50: percentile(s.vals, 50),
+          p85: percentile(s.vals, 85),
+          excluded: s.excluded,
+          share: !s.excluded && activeTotal > 0 ? Math.round((s.total / activeTotal) * 1000) / 10 : 0,
+        })).sort((a, b) => b.total - a.total);
+
+        const bottlenecks = breakdown.filter((b) => !b.excluded).sort((a, b) => b.total - a.total);
+
+        return {
+          totalIssues: list.length,
+          completedCount: completed.length,
+          p50Cycle: percentile(cycleVals, 50),
+          p85Cycle: percentile(cycleVals, 85),
+          avgCycle: avg(cycleVals),
+          avgLead: avg(leadVals),
+          p85Lead: percentile(leadVals, 85),
+          breakdown,
+          bottlenecks,
+          topBottleneck: bottlenecks[0] || null,
+        };
+      }
+
+      function issueBottleneck(it) {
+        const tField = state.mode === "calendar" ? "calendarMinutes" : "businessMinutes";
+        const cands = Object.values(it.timeInStatus).filter((s) => !EXCLUDED.has(s.status));
+        cands.sort((a, b) => b[tField] - a[tField]);
+        return cands[0] ? cands[0].status : null;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function exportCsv() {
+        const list = getFilteredIssues();
+        const isCal = state.mode === "calendar";
+        const tField = isCal ? "calendarMinutes" : "businessMinutes";
+        const cField = isCal ? "cycleTimeCalendarMinutes" : "cycleTimeBusinessMinutes";
+        const lField = isCal ? "leadTimeCalendarMinutes" : "leadTimeBusinessMinutes";
+        const esc = (v) => {
+          let s = v === null || v === undefined ? "" : String(v);
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+        };
+        const toH = (m) => (m === null || m === undefined ? "" : (Math.round((m / 60) * 100) / 100));
+        const modeLabel = isCal ? "Calendar" : "Business";
+        const header = [
+          "Issue Key", "Summary", "Issue Type", "Current Status", "Assignee", "Reopens",
+          "Cycle Time (" + modeLabel + " h)", "Lead Time (" + modeLabel + " h)", "Bottleneck Status",
+          ...STATUSES.map((s) => "Status: " + s + " (h)")
+        ];
+        const rows = [header.map(esc).join(",")];
+        for (const it of list) {
+          rows.push([
+            it.issueKey, it.summary, it.issueType, it.currentStatus, it.assignee, it.reopenCount,
+            toH(it[cField]), toH(it[lField]), issueBottleneck(it) || "",
+            ...STATUSES.map((s) => toH(it.timeInStatus[s]?.[tField] ?? 0))
+          ].map(esc).join(","));
+        }
+        const blob = new Blob([rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "clearcycle-CORE-" + state.mode + ".csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Exported " + list.length + " issues (" + modeLabel + " hours) to CSV");
+      }
+
+      function renderProjectView(list, agg) {
+        const isCal = state.mode === "calendar";
+        const cField = isCal ? "cycleTimeCalendarMinutes" : "cycleTimeBusinessMinutes";
+        const lField = isCal ? "leadTimeCalendarMinutes" : "leadTimeBusinessMinutes";
+
+        const sorted = [...list].sort((a, b) => {
+          const dir = state.sortDir === "asc" ? 1 : -1;
+          if (state.sortKey === "key") return a.issueKey.localeCompare(b.issueKey) * dir;
+          if (state.sortKey === "lead") return ((a[lField] || 0) - (b[lField] || 0)) * dir;
+          if (state.sortKey === "reopens") return (a.reopenCount - b.reopenCount) * dir;
+          return ((a[cField] || 0) - (b[cField] || 0)) * dir;
+        });
+
+        const top = agg.topBottleneck;
+        const rowsHtml = sorted.slice(0, 20).map((it) => {
+          const bn = issueBottleneck(it);
+          return '<tr data-issue="' + it.issueKey + '">' +
+            '<td><span class="key-link">' + it.issueKey + '</span></td>' +
+            '<td>' + it.summary + '</td>' +
+            '<td>' + it.issueType + '</td>' +
+            '<td><span class="lozenge ' + statusClass(it.currentStatus, false) + '">' + it.currentStatus + '</span></td>' +
+            '<td class="num"><strong>' + formatDuration(it[cField], state.mode) + '</strong></td>' +
+            '<td class="num">' + formatDuration(it[lField], state.mode) + '</td>' +
+            '<td>' + (bn ? '<span class="lozenge loz-bottleneck">' + bn + '</span>' : '—') + '</td>' +
+            '<td class="num">' + (it.reopenCount > 0 ? '<span class="lozenge loz-review">' + it.reopenCount + 'x</span>' : '0') + '</td>' +
+          '</tr>';
+        }).join("");
+
+        return (
+          (top ? '<div class="bottleneck-banner"><div><strong>Top Workflow Bottleneck: ' + top.status + '</strong> &mdash; consumes <strong>' + top.share + '%</strong> of active flow time (P50: ' + formatDuration(top.p50, state.mode) + ', P85: ' + formatDuration(top.p85, state.mode) + ').</div><span class="lozenge loz-bottleneck">Actionable Delay</span></div>' : '') +
+          '<div class="kpi-grid">' +
+            '<div class="kpi-card"><div class="kpi-label">P50 Cycle Time</div><div class="kpi-value">' + formatDuration(agg.p50Cycle, state.mode) + '</div><div class="kpi-meta">Median (' + agg.completedCount + ' completed)</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">P85 Cycle Time</div><div class="kpi-value">' + formatDuration(agg.p85Cycle, state.mode) + '</div><div class="kpi-meta">85% finish within this</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Avg Lead Time</div><div class="kpi-value">' + formatDuration(agg.avgLead, state.mode) + '</div><div class="kpi-meta">P85 Lead: ' + formatDuration(agg.p85Lead, state.mode) + '</div></div>' +
+            '<div class="kpi-card"><div class="kpi-label">Top Bottleneck</div><div class="kpi-value">' + (top ? top.status : '—') + '</div><div class="kpi-meta">' + (top ? top.share + '% of active time' : 'No active bottleneck') + '</div></div>' +
+          '</div>' +
+          '<div class="filter-bar">' +
+            '<input id="f-search" type="text" placeholder="Filter by key, summary, or assignee (e.g. OAuth, CORE-405, Ana)..." value="' + state.search.replace(/"/g, '&quot;') + '">' +
+            '<select id="f-type">' +
+              '<option value="ALL"' + (state.issueType === "ALL" ? " selected" : "") + '>All Issue Types</option>' +
+              TYPES.map((t) => '<option value="' + t + '"' + (state.issueType === t ? " selected" : "") + '>' + t + '</option>').join("") +
+            '</select>' +
+            '<select id="f-status">' +
+              '<option value="ALL"' + (state.status === "ALL" ? " selected" : "") + '>All Statuses</option>' +
+              STATUSES.map((s) => '<option value="' + s + '"' + (state.status === s ? " selected" : "") + '>' + s + '</option>').join("") +
+            '</select>' +
+            '<select id="f-days">' +
+              '<option value="30"' + (state.days === 30 ? " selected" : "") + '>Last 30 days</option>' +
+              '<option value="60"' + (state.days === 60 ? " selected" : "") + '>Last 60 days</option>' +
+              '<option value="90"' + (state.days === 90 ? " selected" : "") + '>Last 90 days</option>' +
+            '</select>' +
+            '<span class="filter-count">Showing ' + Math.min(20, sorted.length) + ' of ' + sorted.length + ' issues (click row for Issue Panel)</span>' +
+          '</div>' +
+          '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+            '<th data-sort="key">Key</th>' +
+            '<th>Summary</th>' +
+            '<th>Type</th>' +
+            '<th>Status</th>' +
+            '<th data-sort="cycle">Cycle Time &#9662;</th>' +
+            '<th data-sort="lead">Lead Time</th>' +
+            '<th>Bottleneck</th>' +
+            '<th data-sort="reopens">Reopens</th>' +
+          '</tr></thead><tbody>' + (rowsHtml || '<tr><td colspan="8" style="text-align:center;padding:24px;color:#626f86;">No issues match the current filters.</td></tr>') + '</tbody></table></div>'
+        );
+      }
+
+      function renderBreakdownView(agg) {
+        const maxTotal = Math.max(1, ...agg.breakdown.map((b) => b.total));
+        const topName = agg.topBottleneck?.status;
+        const bars = agg.breakdown.map((b) => {
+          const pct = Math.round((b.total / maxTotal) * 100);
+          const isTop = b.status === topName;
+          return '<div class="bar-row ' + (isTop ? 'is-bottleneck' : b.excluded ? 'is-excluded' : '') + '">' +
+            '<div class="bar-head">' +
+              '<div><span class="lozenge ' + statusClass(b.status, isTop) + '">' + b.status + (isTop ? ' · Top Bottleneck' : '') + '</span>' +
+              (b.excluded ? ' <span style="font-size:12px;color:#626f86;margin-left:6px;">Excluded from bottleneck ranking</span>' : '') + '</div>' +
+              '<div class="bar-metrics">' +
+                '<span><strong>Avg:</strong> ' + formatDuration(b.avg, state.mode) + '</span>' +
+                '<span><strong>P50:</strong> ' + formatDuration(b.p50, state.mode) + '</span>' +
+                '<span><strong>P85:</strong> ' + formatDuration(b.p85, state.mode) + '</span>' +
+                '<span><strong>Active Share:</strong> ' + (b.excluded ? '—' : b.share + '%') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+          '</div>';
+        }).join("");
+
+        return '<h2 style="margin-top:0;font-size:18px;">Time in Status Breakdown (' + (state.mode === "calendar" ? "Calendar Hours" : "Business Hours") + ')</h2>' +
+          '<p style="margin-top:0;color:#44546f;font-size:13.5px;">Ranked across ' + agg.totalIssues + ' filtered issues. Active Share excludes Backlog, Selected for Dev, and Done so real delivery handoff bottlenecks stand out.</p>' +
+          '<div class="breakdown-list">' + bars + '</div>';
+      }
+
+      function renderIssuePanelView() {
+        const it = ISSUES.find((x) => x.issueKey === state.selectedIssueKey) || ISSUES[0];
+        const isCal = state.mode === "calendar";
+        const tField = isCal ? "calendarMinutes" : "businessMinutes";
+        const cField = isCal ? "cycleTimeCalendarMinutes" : "cycleTimeBusinessMinutes";
+        const lField = isCal ? "leadTimeCalendarMinutes" : "leadTimeBusinessMinutes";
+        const bn = issueBottleneck(it);
+        const entries = Object.values(it.timeInStatus).sort((a, b) => b[tField] - a[tField]);
+        const maxMin = Math.max(1, ...entries.map((e) => e[tField]));
+
+        const options = ISSUES.slice(0, 25).map((x) =>
+          '<option value="' + x.issueKey + '"' + (x.issueKey === it.issueKey ? ' selected' : '') + '>' + x.issueKey + ' — ' + x.summary.slice(0, 48) + '</option>'
+        ).join("");
+
+        return '<div class="filter-bar" style="margin-bottom:16px;">' +
+          '<label for="issue-picker" style="font-size:13px;font-weight:600;color:#44546f;">Inspect Jira Issue:</label>' +
+          '<select id="issue-picker" style="min-width:340px;">' + options + '</select>' +
+        '</div>' +
+        '<div class="issue-split">' +
+          '<div class="issue-card">' +
+            '<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">' +
+              '<span class="key-link">' + it.issueKey + '</span>' +
+              '<span class="lozenge ' + statusClass(it.currentStatus, false) + '">' + it.currentStatus + '</span>' +
+              '<span style="font-size:12.5px;color:#626f86;">' + it.issueType + ' &middot; Assignee: ' + it.assignee + '</span>' +
+            '</div>' +
+            '<h2 style="margin:0 0 12px;font-size:20px;">' + it.summary + '</h2>' +
+            '<p style="color:#44546f;font-size:13.5px;margin:0 0 16px;">ClearCycle replays the native Jira status changelog on demand using read-only scope (<code>read:jira-work</code>). Multi-reopen transitions are summed automatically.</p>' +
+            '<h3 style="font-size:14px;margin:0 0 8px;">Status Time Distribution (' + (isCal ? 'Calendar' : 'Business') + ' Hours)</h3>' +
+            '<div class="timeline">' +
+              entries.map((e) =>
+                '<div class="timeline-item">' +
+                  '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">' +
+                    '<span><strong>' + e.status + '</strong>' + (e.visits > 1 ? ' <span class="lozenge loz-review">' + e.visits + ' visits</span>' : '') + (bn === e.status ? ' <span class="lozenge loz-bottleneck">Bottleneck</span>' : '') + '</span>' +
+                    '<strong class="num">' + formatDuration(e[tField], state.mode) + '</strong>' +
+                  '</div>' +
+                  '<div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:' + Math.round((e[tField] / maxMin) * 100) + '%;background:' + (bn === e.status ? '#c9372c' : '#0c66e4') + '"></div></div>' +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="issue-panel-box">' +
+            '<div class="issue-panel-header">' +
+              '<strong style="font-size:14px;">ClearCycle · Issue Panel</strong>' +
+              '<span class="badge" style="font-size:10px;padding:2px 7px;">Runs on Atlassian</span>' +
+            '</div>' +
+            '<div class="panel-stat-row"><span>Cycle Time</span><strong>' + formatDuration(it[cField], state.mode) + '</strong></div>' +
+            '<div class="panel-stat-row"><span>Lead Time</span><strong>' + formatDuration(it[lField], state.mode) + '</strong></div>' +
+            '<div class="panel-stat-row"><span>Reopens</span><span class="lozenge ' + (it.reopenCount > 0 ? 'loz-review' : 'loz-default') + '">' + it.reopenCount + '</span></div>' +
+            '<div class="panel-stat-row"><span>Bottleneck</span>' + (bn ? '<span class="lozenge loz-bottleneck">' + bn + '</span>' : '<span>—</span>') + '</div>' +
+            '<div style="margin-top:14px;padding-top:12px;border-top:1px solid #dcdfe4;">' +
+              '<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:#626f86;margin-bottom:8px;">Per-Status Breakdown</div>' +
+              entries.map((e) =>
+                '<div class="panel-stat-row">' +
+                  '<span class="lozenge ' + statusClass(e.status, bn === e.status) + '">' + e.status + '</span>' +
+                  '<span class="num">' + formatDuration(e[tField], state.mode) + (e.visits > 1 ? ' (' + e.visits + 'x)' : '') + '</span>' +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderGadgetView(agg) {
+        const topList = agg.bottlenecks.slice(0, 4);
+        return '<div class="gadget-grid">' +
+          '<div class="gadget-card">' +
+            '<div class="gadget-head"><span>ClearCycle Bottlenecks &amp; Cycle Time &middot; CORE</span><span class="lozenge loz-done">Live</span></div>' +
+            '<div class="gadget-body">' +
+              '<div class="gadget-kpi-row">' +
+                '<div class="gadget-mini"><div class="lbl">P50 Cycle</div><div class="val">' + formatDuration(agg.p50Cycle, state.mode) + '</div></div>' +
+                '<div class="gadget-mini"><div class="lbl">P85 Cycle</div><div class="val">' + formatDuration(agg.p85Cycle, state.mode) + '</div></div>' +
+                '<div class="gadget-mini"><div class="lbl">Avg Lead</div><div class="val">' + formatDuration(agg.avgLead, state.mode) + '</div></div>' +
+              '</div>' +
+              '<div style="font-size:12px;font-weight:700;text-transform:uppercase;color:#626f86;margin-bottom:8px;">Top Slowest Workflow Statuses</div>' +
+              topList.map((b, i) =>
+                '<div class="panel-stat-row">' +
+                  '<span class="lozenge ' + statusClass(b.status, i === 0) + '">' + b.status + (i === 0 ? ' · Bottleneck' : '') + '</span>' +
+                  '<span class="num"><strong>' + b.share + '%</strong> &middot; P85 ' + formatDuration(b.p85, state.mode) + '</span>' +
+                '</div>'
+              ).join("") +
+            '</div>' +
+          '</div>' +
+          '<div class="gadget-card">' +
+            '<div class="gadget-head"><span>Business vs Calendar Hours Impact</span><span class="lozenge loz-inprogress">Comparison</span></div>' +
+            '<div class="gadget-body">' +
+              '<p style="margin-top:0;font-size:13.5px;color:#44546f;">Switching between Business Hours (Mon&ndash;Fri, 09:00&ndash;18:00) and Calendar Hours (24/7) prevents overnight and weekend gaps from distorting sprint retrospectives.</p>' +
+              '<div class="panel-stat-row"><span>Mode Active Now</span><strong>' + (state.mode === "calendar" ? "Calendar Hours (24/7)" : "Business Hours (9–18)") + '</strong></div>' +
+              '<div class="panel-stat-row"><span>Issues Analyzed</span><strong>' + agg.totalIssues + ' (' + agg.completedCount + ' completed)</strong></div>' +
+              '<div class="panel-stat-row"><span>CSV Export Format</span><strong>RFC 4180 (Formula-safe)</strong></div>' +
+              '<div class="panel-stat-row"><span>Architecture</span><strong>100% Atlassian Forge (0 egress)</strong></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function render() {
+        const list = getFilteredIssues();
+        const agg = computeAggregates(list);
+        const root = document.getElementById("app-root");
+
+        document.getElementById("mode-business").classList.toggle("active", state.mode === "business");
+        document.getElementById("mode-calendar").classList.toggle("active", state.mode === "calendar");
+        document.querySelectorAll(".view-tab").forEach((btn) => {
+          const active = btn.dataset.view === state.view;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+
+        if (state.view === "project") root.innerHTML = renderProjectView(list, agg);
+        else if (state.view === "breakdown") root.innerHTML = renderBreakdownView(agg);
+        else if (state.view === "issue") root.innerHTML = renderIssuePanelView();
+        else root.innerHTML = renderGadgetView(agg);
+
+        // Bind dynamic events
+        const fSearch = document.getElementById("f-search");
+        if (fSearch) {
+          fSearch.addEventListener("input", (e) => { state.search = e.target.value; render(); });
+        }
+        const fType = document.getElementById("f-type");
+        if (fType) fType.addEventListener("change", (e) => { state.issueType = e.target.value; render(); });
+        const fStatus = document.getElementById("f-status");
+        if (fStatus) fStatus.addEventListener("change", (e) => { state.status = e.target.value; render(); });
+        const fDays = document.getElementById("f-days");
+        if (fDays) fDays.addEventListener("change", (e) => { state.days = Number(e.target.value); render(); });
+
+        document.querySelectorAll("th[data-sort]").forEach((th) => {
+          th.addEventListener("click", () => {
+            const key = th.dataset.sort;
+            if (state.sortKey === key) state.sortDir = state.sortDir === "desc" ? "asc" : "desc";
+            else { state.sortKey = key; state.sortDir = "desc"; }
+            render();
+          });
+        });
+
+        document.querySelectorAll("tr[data-issue]").forEach((tr) => {
+          tr.addEventListener("click", () => {
+            state.selectedIssueKey = tr.dataset.issue;
+            state.view = "issue";
+            render();
+          });
+        });
+
+        const picker = document.getElementById("issue-picker");
+        if (picker) {
+          picker.addEventListener("change", (e) => {
+            state.selectedIssueKey = e.target.value;
+            render();
+          });
+        }
+      }
+
+      document.getElementById("mode-business").addEventListener("click", () => { state.mode = "business"; render(); });
+      document.getElementById("mode-calendar").addEventListener("click", () => { state.mode = "calendar"; render(); });
+      document.getElementById("export-csv-btn").addEventListener("click", exportCsv);
+      document.querySelectorAll(".view-tab").forEach((btn) => {
+        btn.addEventListener("click", () => { state.view = btn.dataset.view; render(); });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — ClearCycle for Jira Cloud</title>
+  <meta name="description" content="How to install, configure, and use ClearCycle for Jira Cloud.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html" aria-current="page">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    
+    <span class="badge info">Documentation</span>
+    <h1>ClearCycle Documentation</h1>
+    <p class="lead">Everything you need to configure Cycle Time, Lead Time, Business Hours, and Bottleneck reporting in Jira Cloud.</p>
+
+    <h2>1. Where ClearCycle appears in Jira</h2>
+    <ul>
+      <li><strong>Issue Panel ("Cycle &amp; Status Time"):</strong> Opens in the right-hand issue context panel. Shows Cycle Time, Lead Time, reopen count, and time spent in each status (with visit count on reopens).</li>
+      <li><strong>Project Page ("ClearCycle"):</strong> Opens in the project left sidebar. Displays P50/P85 Cycle Time, Avg Lead Time, top bottleneck alert, JQL/type/date filters, full issue table, status breakdown, CSV export, and project settings.</li>
+      <li><strong>Dashboard Gadget ("ClearCycle Bottlenecks &amp; Cycle Time"):</strong> Add to any Jira Dashboard to monitor P50/P85 Cycle Time, Avg Lead Time, and the slowest workflow statuses at a glance.</li>
+    </ul>
+
+    <h2>2. Metric Definitions</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>How ClearCycle calculates it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Time in Status</strong></td><td>Replays every <code>status</code> transition in the issue changelog chronologically. Multiple visits to the same status (reopens) are summed and shown with visit counts (e.g. <code>2x</code>).</td></tr>
+        <tr><td><strong>Cycle Time</strong></td><td>Elapsed time from the first entry into any configured <em>Cycle Start Status</em> (default: <code>In Progress</code>, <code>In Development</code>, <code>Doing</code>) until entry into the final <em>Cycle End Status</em> (default: <code>Done</code>, <code>Closed</code>, <code>Resolved</code>).</td></tr>
+        <tr><td><strong>Lead Time</strong></td><td>Elapsed time from issue creation (<code>fields.created</code>) until entry into the final <em>Cycle End Status</em> (or current time if still open).</td></tr>
+        <tr><td><strong>P50 / P85</strong></td><td>Linear-interpolated 50th (median) and 85th percentile across completed issues in the current filter. P85 tells you what 85% of issues finish within.</td></tr>
+        <tr><td><strong>Bottleneck</strong></td><td>The active status accounting for the largest share of total elapsed time across filtered issues, excluding terminal/backlog states (default: <code>Backlog</code>, <code>To Do</code>, <code>Open</code>, <code>Done</code>, <code>Closed</code>, <code>Resolved</code>).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Business Hours vs Calendar Hours</h2>
+    <p>Toggle between <strong>Business Hours</strong> and <strong>Calendar Hours</strong> on any view. The default business calendar is Monday&ndash;Friday, 09:00&ndash;18:00 UTC. Under the <em>Settings</em> tab on the Project Page, you can customize Cycle Start/End statuses, excluded bottleneck statuses, and company holiday dates (<code>YYYY-MM-DD</code>).</p>
+
+    <h2>4. JQL &amp; Scope Filters</h2>
+    <p>Filter the Project Page by date window (days since last update), Issue Type, or any valid JQL fragment such as <code>priority = High</code> or <code>labels = backend</code>. ClearCycle combines your fragment safely with the current project key.</p>
+
+    <h2>5. CSV Export</h2>
+    <p>Open the <strong>CSV Export</strong> tab to generate an RFC 4180 CSV reflecting your active filter and Business/Calendar mode. Columns include Issue Key, Summary, Issue Type, Current Status, Assignee, Completed, Reopens, Cycle Time, Lead Time, Bottleneck Status, and one column per workflow status. Leading formula characters (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) are automatically neutralized for safe opening in Excel and Google Sheets.</p>
+  
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="docs.html">Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "name": "clearcycle-jira",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClearCycle — Time in Status, Cycle Time, Lead Time & Bottlenecks for Jira Cloud (100% Atlassian Forge)",
+  "author": "Pedro Carvalho",
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint:forge": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^6.1.0",
+    "@forge/bridge": "^4.5.0",
+    "@forge/kvs": "^1.0.0",
+    "@forge/react": "^11.2.0",
+    "@forge/resolver": "^1.6.10",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

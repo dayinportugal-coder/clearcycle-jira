@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ClearCycle icon">
+  <rect width="64" height="64" rx="14" fill="#0052CC"/>
+  <path d="M46.5 28.5A15 15 0 1 0 43.2 42.2" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M41.5 23.5l5.5 5.5 4.2-6.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="23" y="34" width="4.5" height="9" rx="1.8" fill="#36B37E"/>
+  <rect x="30" y="29" width="4.5" height="14" rx="1.8" fill="#36B37E"/>
+  <rect x="37" y="32" width="4.5" height="11" rx="1.8" fill="#ABF5D1"/>
+</svg>
