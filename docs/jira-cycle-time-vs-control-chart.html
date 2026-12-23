@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Control Chart Limitations vs Cycle Time Tracking</title>
+  <meta name="description" content="Where native Jira Control Charts fall short on stage bottlenecks, business hours, and reopens—and how changelog-based cycle time tracking fixes them.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-vs-control-chart.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Jira Control Chart Limitations vs Cycle Time Tracking">
+  <meta property="og:description" content="Compare Jira's native Control Chart with stage-by-stage Time in Status, P50/P85 cycle time, and business-hours bottleneck tracking.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-vs-control-chart.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--surface, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Jira Control Chart Limitations vs Stage-by-Stage Cycle Time Tracking",
+        "description": "Where native Jira Control Charts fall short on stage bottlenecks, business hours, and reopens—and how changelog-based cycle time tracking fixes them.",
+        "author": { "@type": "Person", "name": "Pedro Carvalho" },
+        "publisher": { "@type": "Organization", "name": "Day in Portugal", "url": "https://dayinportugal-coder.github.io/" },
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-vs-control-chart.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Day in Portugal Hub", "item": "https://dayinportugal-coder.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "ClearCycle", "item": "https://dayinportugal-coder.github.io/clearcycle-jira/" },
+          { "@type": "ListItem", "position": 3, "name": "Jira Control Chart Limitations vs Cycle Time Tracking", "item": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-vs-control-chart.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can Jira's native Control Chart exclude weekends and company holidays?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Jira's Control Chart offers a basic non-working days setting on company-managed boards, but it does not let you toggle live between 24/7 calendar hours and custom weekday working hours (such as 09:00–18:00) with per-status breakdown." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why doesn't the Control Chart tell me which workflow status is the bottleneck?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The Control Chart plots total elapsed time across selected board columns per issue, so you see that an issue took 9 days—not whether 6 of those days were spent waiting in Code Review versus active development." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does ClearCycle handle reopened Jira issues differently?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ClearCycle replays every status transition chronologically, sums repeated visits to each status, and displays explicit visit counts (such as 2x or 3x) plus a per-issue reopen count column." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I pin cycle time and bottleneck metrics to a Jira Dashboard?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. ClearCycle includes an Issue Panel, a Project Page, and a Jira Dashboard Gadget showing P50/P85 Cycle Time, Avg Lead Time, and your slowest workflow statuses." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearCycle</a> &rsaquo;
+      <span>Jira Control Chart Limitations vs Cycle Time Tracking</span>
+    </nav>
+
+    <span class="badge info">Comparison &amp; Troubleshooting</span>
+    <h1>Jira Control Chart Limitations vs Stage-by-Stage Cycle Time Tracking</h1>
+    <p class="guide-meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 6 min read</p>
+
+    <p class="lead">
+      Jira's built-in Control Chart is a solid starting point for spotting outlier tickets on a single board. The trouble starts as soon as an engineering manager asks <em>why</em> cycle time jumped last sprint, which status caused the delay, or what the numbers look like in business hours.
+    </p>
+
+    <h2>Five Places Where the Native Jira Control Chart Falls Short</h2>
+    <ol>
+      <li><strong>No stage-by-stage bottleneck ranking:</strong> The Control Chart plots total elapsed time across your chosen columns. Seeing that a story took 8 days does not tell you whether coding took 7 days or the pull request sat in <code>In Review</code> for 5.</li>
+      <li><strong>No instant P50 and P85 summary:</strong> The chart centers on mean and rolling average lines. Because one blocked ticket pulls the average upward, teams trying to set realistic delivery expectations need P50 (median) and P85 percentiles.</li>
+      <li><strong>Weak business-hours granularity:</strong> Even when non-working days are configured on a company-managed board, you cannot switch live between 24/7 calendar hours and exact working hours (such as Mon&ndash;Fri 09:00&ndash;18:00 plus company holidays) across every status.</li>
+      <li><strong>Reopens are hidden inside the dot:</strong> If a ticket bounces <code>In Progress &rarr; QA &rarr; In Progress &rarr; QA</code>, the Control Chart does not surface a reopen counter or show how many visits occurred per status.</li>
+      <li><strong>No clean CSV export for retros or leadership:</strong> You cannot export a flat table containing per-issue Cycle Time, Lead Time, reopen counts, and one duration column per workflow status directly from the Control Chart.</li>
+    </ol>
+
+    <h2>Side-by-Side Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Native Jira Control Chart</th>
+          <th>ClearCycle for Jira Cloud</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Per-status Time in Status</strong></td>
+          <td>No breakdown table per issue</td>
+          <td>Exact duration per status on Issue Panel &amp; Project Page</td>
+        </tr>
+        <tr>
+          <td><strong>P50 &amp; P85 Percentiles</strong></td>
+          <td>Rolling average &amp; median line only</td>
+          <td>Linear-interpolated P50 &amp; P85 Cycle Time across filtered issues</td>
+        </tr>
+        <tr>
+          <td><strong>Automatic Bottleneck Detection</strong></td>
+          <td>Manual inspection</td>
+          <td>Ranks active statuses by time share (excludes Backlog &amp; Done)</td>
+        </tr>
+        <tr>
+          <td><strong>Multi-Reopen Tracking</strong></td>
+          <td>Not surfaced</td>
+          <td>Sums repeated visits + shows visit counts (e.g. <code>2x</code>) and reopen totals</td>
+        </tr>
+        <tr>
+          <td><strong>Business vs Calendar Hours</strong></td>
+          <td>Basic board non-working days</td>
+          <td>Live toggle: 24/7 calendar vs custom weekday hours, timezone &amp; holidays</td>
+        </tr>
+        <tr>
+          <td><strong>JQL &amp; Issue Type Filtering</strong></td>
+          <td>Board quick filters only</td>
+          <td>Date window, Issue Type, and arbitrary JQL fragments</td>
+        </tr>
+        <tr>
+          <td><strong>CSV Export</strong></td>
+          <td>Not available</td>
+          <td>One-click RFC 4180 CSV with formula-injection protection</td>
+        </tr>
+        <tr>
+          <td><strong>Dashboard &amp; Issue Visibility</strong></td>
+          <td>Board Reports tab only</td>
+          <td>Issue Panel, Project Page, and Jira Dashboard Gadget</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Troubleshooting: How to Diagnose a Cycle Time Spike</h2>
+    <p>When your P85 Cycle Time jumps from 4 days to 9 days, run this three-step check before changing sprint capacity:</p>
+    <ul>
+      <li><strong>Step 1 &mdash; Check the Bottleneck Status first:</strong> If <code>Code Review</code> or <code>QA Testing</code> accounts for over 40% of active time, adding more developers to pick up new tickets will only lengthen the queue.</li>
+      <li><strong>Step 2 &mdash; Sort by Reopen Count:</strong> Filter for issues with <code>Reopens &ge; 2</code>. Repeated QA bounce-backs point to missing test environments, vague specs, or rushed handoffs rather than raw engineering speed.</li>
+      <li><strong>Step 3 &mdash; Compare Business Hours vs Calendar Hours:</strong> If a stage looks slow only in Calendar Hours, tickets are likely entering review late on Friday afternoon. Shifting PR cutoffs earlier in the week fixes the wait without extra headcount.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Inspect the difference in 30 seconds:</strong> open the <a href="demo.html">live ClearCycle interactive demo</a> to toggle Business/Calendar hours, inspect multi-reopen issues, and export a sample CSV. Free (&euro;0) for up to 10 Jira Cloud users.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Can Jira's native Control Chart exclude weekends and company holidays?</summary>
+        <p>Company-managed boards let you mark non-working days, but the Control Chart does not provide a live Business Hours (e.g. 09:00&ndash;18:00) vs 24/7 Calendar Hours toggle broken down by each workflow status.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why doesn't the Control Chart tell me which workflow status is the bottleneck?</summary>
+        <p>Because it plots total elapsed time across selected columns per issue. It shows how long the whole issue took, not which individual handoff stage consumed the largest share of time.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does ClearCycle handle reopened Jira issues differently?</summary>
+        <p>ClearCycle replays the full Jira changelog chronologically, sums every visit to the same status, displays visit counts like <code>2x</code> in the Issue Panel, and tracks total reopens per issue.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I pin cycle time and bottleneck metrics to a Jira Dashboard?</summary>
+        <p>Yes. ClearCycle ships with an Issue Panel, a Project Page, and a Jira Dashboard Gadget that surfaces P50/P85 Cycle Time, Avg Lead Time, and the slowest workflow statuses.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="jira-cycle-time-lead-time-without-bi-tools.html">Track Jira Cycle &amp; Lead Time Without Paid BI Tools</a></h3>
+        <p>Step-by-step setup for P50/P85 cycle time, lead time, and JQL filtering inside Jira Cloud.</p>
+      </div>
+      <div class="card">
+        <h3><a href="index.html">ClearCycle Overview &amp; Pricing (&euro;)</a></h3>
+        <p>Runs 100% on Atlassian Forge with zero external servers. Free up to 10 users.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>Browse all 10 Atlassian, monday.com, and Google Sheets apps.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

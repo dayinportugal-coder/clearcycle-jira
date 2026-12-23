@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Jira Cycle &amp; Lead Time Without Paid BI Tools</title>
+  <meta name="description" content="How engineering teams track Jira Cloud cycle time, lead time, P50/P85 percentiles, and bottlenecks from issue changelogs without external BI tools.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-lead-time-without-bi-tools.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Track Jira Cycle &amp; Lead Time Without Paid BI Tools">
+  <meta property="og:description" content="Measure Jira Cloud cycle time, lead time, P50/P85 percentiles, and bottlenecks directly from issue changelogs without external BI connectors.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-lead-time-without-bi-tools.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--surface, #fff); }
+    .faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    .faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How to Track Jira Cycle Time and Lead Time Without Paid BI Tools",
+        "description": "How engineering teams track Jira Cloud cycle time, lead time, P50/P85 percentiles, and bottlenecks from issue changelogs without external BI tools.",
+        "author": { "@type": "Person", "name": "Pedro Carvalho" },
+        "publisher": { "@type": "Organization", "name": "Day in Portugal", "url": "https://dayinportugal-coder.github.io/" },
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-lead-time-without-bi-tools.html"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Day in Portugal Hub", "item": "https://dayinportugal-coder.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "ClearCycle", "item": "https://dayinportugal-coder.github.io/clearcycle-jira/" },
+          { "@type": "ListItem", "position": 3, "name": "Track Jira Cycle & Lead Time Without Paid BI Tools", "item": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-lead-time-without-bi-tools.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Jira Cloud already store the data needed for cycle time and lead time?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every Jira issue changelog records exact timestamps for every status transition, plus the issue creation date. A native Forge app can replay those changelogs retroactively on day one without setting up custom fields or external warehouses." }
+          },
+          {
+            "@type": "Question",
+            "name": "Why should engineering teams track P50 and P85 instead of average cycle time?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cycle time distributions are heavily right-skewed. One blocked issue sitting in review for 40 days can double the team average. P50 shows your typical median delivery time, while P85 tells you the duration within which 85% of issues finish." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does business-hours calculation change cycle time numbers?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Calendar-hours tracking counts nights and weekends, which adds 63 extra hours to a ticket waiting from Friday 17:00 to Monday 09:00. Business-hours mode only counts your working schedule (for example Monday to Friday, 09:00 to 18:00, excluding configured holidays)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can we export per-status cycle time data to Excel or Google Sheets?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. ClearCycle exports an RFC 4180 CSV with Issue Key, Summary, Type, Current Status, Assignee, Reopens, Cycle Time, Lead Time, Bottleneck Status, and one column per workflow status, with formula-injection protection." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does ClearCycle cost for small teams?",
+            "acceptedAnswer": { "@type": "Answer", "text": "ClearCycle is free (€0) for Jira Cloud sites up to 10 users. Paid tiers start at €1.50 per user per month for 11–100 users and decrease at higher user tiers." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearCycle</a> &rsaquo;
+      <span>Track Jira Cycle &amp; Lead Time Without Paid BI Tools</span>
+    </nav>
+
+    <span class="badge info">Engineering Metrics Guide</span>
+    <h1>How to Track Jira Cycle Time and Lead Time Without Paid BI Tools</h1>
+    <p class="guide-meta">Updated December 23, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 6 min read</p>
+
+    <p class="lead">
+      Most engineering teams do not need a data warehouse, a paid BI connector, or a weekly spreadsheet ritual just to answer two basic delivery questions: how long does work actually take once we start it, and which status is holding up the queue?
+    </p>
+
+    <p>
+      Every Jira Cloud issue already stores a complete status changelog. The reason teams end up buying external BI tools is that Jira's default views make it awkward to replay those transitions into clean <strong>Time in Status</strong>, <strong>P50/P85 Cycle Time</strong>, and <strong>Business Hours</strong> numbers. Below is how to get reliable flow metrics directly inside Jira Cloud without building an ETL pipeline.
+    </p>
+
+    <h2>1. Separate Cycle Time, Lead Time, and Time in Status</h2>
+    <p>Before configuring any dashboard, align the team on three distinct definitions so engineering and product leads read the same numbers:</p>
+    <ul>
+      <li><strong>Lead Time:</strong> Elapsed time from issue creation (<code>fields.created</code>) until the issue reaches its final completion status (such as <code>Done</code>, <code>Closed</code>, or <code>Resolved</code>). Lead Time reflects the requester's wait, including backlog grooming.</li>
+      <li><strong>Cycle Time:</strong> Elapsed time from the first transition into an active work status (such as <code>In Progress</code> or <code>In Development</code>) until the final completion status. Cycle Time measures execution speed once work starts.</li>
+      <li><strong>Time in Status:</strong> Total time spent in each individual workflow state, summing multiple visits when an issue bounces back from QA or Code Review.</li>
+    </ul>
+
+    <h2>2. Why External BI Pipelines Usually Backfire for Mid-Sized Teams</h2>
+    <p>Syncing Jira Cloud into Power BI, Looker Studio, or Tableau via a paid connector looks appealing at first, then creates three recurring headaches:</p>
+    <ol>
+      <li><strong>Security review friction:</strong> External connectors export issue summaries, assignees, and changelogs outside your Atlassian tenant, triggering InfoSec and DPA reviews.</li>
+      <li><strong>Broken status math:</strong> Standard Jira CSV exports only give you current status and created/resolved dates—not intermediate changelog transitions. Reconstructing multi-reopen durations in SQL or DAX is brittle whenever someone renames a workflow status.</li>
+      <li><strong>Stale snapshots:</strong> Delivery leads need to inspect a stalled ticket inside Jira during standup or retro, not wait for a nightly sync into another tab.</li>
+    </ol>
+
+    <h2>3. Comparing Your Three Options in Jira Cloud</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Approach</th>
+          <th>Setup Effort</th>
+          <th>Multi-Reopen Accuracy</th>
+          <th>Business Hours</th>
+          <th>Data Egress</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Manual JQL + CSV Export</strong></td>
+          <td>Low (recurring manual work)</td>
+          <td>None (no status history)</td>
+          <td>Manual formulas</td>
+          <td>Local spreadsheets</td>
+        </tr>
+        <tr>
+          <td><strong>External BI Connector</strong></td>
+          <td>High (ETL + SQL/DAX)</td>
+          <td>Requires custom changelog parsing</td>
+          <td>Custom calendar table</td>
+          <td>Leaves Atlassian tenant</td>
+        </tr>
+        <tr>
+          <td><strong>Native Forge App (<a href="index.html">ClearCycle</a>)</strong></td>
+          <td>Under 5 minutes</td>
+          <td>Exact changelog replay + visit counts</td>
+          <td>Built-in schedule &amp; holidays</td>
+          <td>Zero external servers</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Step-by-Step Setup Inside Jira Cloud</h2>
+    <ol>
+      <li><strong>Define Cycle Start and Cycle End statuses:</strong> Map your active start states (for example <code>In Progress</code>, <code>In Development</code>, <code>Doing</code>) and terminal states (<code>Done</code>, <code>Closed</code>, <code>Resolved</code>). Everything before Cycle Start belongs to Lead Time, not Cycle Time.</li>
+      <li><strong>Exclude non-active states from bottleneck ranking:</strong> Exclude <code>Backlog</code>, <code>To Do</code>, <code>Open</code>, and <code>Done</code> so your bottleneck alert highlights real handoff delays such as <code>In Review</code> or <code>QA Testing</code> instead of backlog aging.</li>
+      <li><strong>Switch to Business Hours for operational reviews:</strong> Configure your working weekdays, start/end hours (default Monday&ndash;Friday 09:00&ndash;18:00), timezone offset, and company holiday dates (<code>YYYY-MM-DD</code>). Keep Calendar Hours available when communicating raw calendar wait times to stakeholders.</li>
+      <li><strong>Focus on P50 and P85 instead of averages:</strong> A single legacy bug sitting open for 45 days wrecks an arithmetic mean. Track <strong>P50 (median)</strong> for typical throughput and <strong>P85</strong> for realistic delivery commitments ("85% of our stories ship within 4.2 business days").</li>
+      <li><strong>Slice with JQL fragments when needed:</strong> Filter by date window, Issue Type, or JQL such as <code>priority = High</code> or <code>labels = backend</code> to isolate bug-fix speed from feature work.</li>
+    </ol>
+
+    <h2>5. Troubleshooting Common Cycle Time Pitfalls</h2>
+    <ul>
+      <li><strong>Reopened issues distorting status totals:</strong> If an issue moves <code>In Progress &rarr; QA &rarr; In Progress &rarr; QA &rarr; Done</code>, make sure your tool sums both visits to <code>QA</code> and surfaces the reopen count (e.g. <code>2x</code>). High reopen counts usually point to unclear acceptance criteria rather than slow developers.</li>
+      <li><strong>Issues skipping the Cycle Start status:</strong> When someone drags a ticket straight from <code>To Do</code> to <code>Done</code>, it has Lead Time but no valid active cycle start. Audit those separately so zero-second tickets do not artificially pull down your P50.</li>
+      <li><strong>Weekend inflation on code reviews:</strong> If <code>In Review</code> always looks like your worst bottleneck in Calendar Hours, toggle to Business Hours first. You may discover reviews actually take 6 working hours, not 54.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>See how changelog replay works on real data:</strong> open the <a href="demo.html">interactive ClearCycle demo</a> (60 sample engineering issues, live Business/Calendar toggle, JQL filters, and working CSV export). Or compare native charts in our companion guide: <a href="jira-cycle-time-vs-control-chart.html">Jira Control Chart Limitations vs Cycle Time Tracking</a>.
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Does Jira Cloud already store the data needed for cycle time and lead time?</summary>
+        <p>Yes. Every Jira issue changelog records exact timestamps for each status transition alongside the creation timestamp. ClearCycle replays that history retroactively on day one with read-only <code>read:jira-work</code> access.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why should engineering teams track P50 and P85 instead of average cycle time?</summary>
+        <p>Delivery times are right-skewed. One blocked issue can double the team average. P50 shows your median issue speed, while P85 gives a reliable upper bound for forecasting and sprint commitments.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How does business-hours calculation change cycle time numbers?</summary>
+        <p>Business-hours mode excludes nights, weekends, and configured holidays so a ticket waiting from Friday afternoon to Monday morning does not add 60+ artificial hours to your review stage.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can we export per-status cycle time data to Excel or Google Sheets?</summary>
+        <p>Yes. ClearCycle generates an RFC 4180 CSV with Issue Key, Summary, Type, Current Status, Assignee, Reopens, Cycle Time, Lead Time, Bottleneck Status, and one column per workflow status, with formula-injection protection.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How much does ClearCycle cost for small teams?</summary>
+        <p>ClearCycle is free (&euro;0) for Jira Cloud sites up to 10 users. Paid plans start at &euro;1.50/user/month for 11&ndash;100 users and step down at higher tiers.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="jira-cycle-time-vs-control-chart.html">Jira Control Chart Limitations vs Cycle Time Tracking</a></h3>
+        <p>Side-by-side comparison of Jira's native Control Chart and changelog-based bottleneck analysis.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">Interactive ClearCycle Demo</a></h3>
+        <p>Test P50/P85 metrics, Business Hours vs Calendar Hours, and CSV export in your browser.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>Explore all Jira, Confluence, monday.com, and Google Sheets apps built by Pedro Carvalho.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
