@@ -1,0 +1,33 @@
+# ClearCycle for Jira Cloud
+
+> Native Atlassian Forge add-on for Jira Cloud measuring business-hours Time in Status, cycle-time percentiles (average, median, P90), and workflow bottlenecks without exporting to spreadsheets.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** Jira Cloud
+- **Pricing:** Free for <=10 users · €1.50/user/mo
+- **Website:** https://dayinportugal-coder.github.io/clearcycle-jira/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Business-hours and 24/7 calendar Time in Status computed directly from Jira issue changelogs.
+- Project cycle-time bottleneck dashboard with average, median, and P90 dwell metrics.
+- Issue-panel breakdown showing exact time spent per workflow status.
+- Dashboard gadget and working-hours calendar configuration (weekends and holidays excluded).
+- 100% Atlassian Forge native — zero external servers and zero data egress.
+
+## Pages & Documentation
+- [Interactive Demo — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/demo.html): Explore ClearCycle for Jira Cloud: interactive Time in Status, P50/P85 Cycle Time, Lead Time, Workflow Bottlenecks, Issue Panel, and CSV export.
+- [Documentation — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/docs.html): How to install, configure, and use ClearCycle for Jira Cloud.
+- [Time in Status, Cycle Time & Bottlenecks — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/): Measure exact time in status, P50/P85 cycle time, lead time, and workflow bottlenecks in Jira Cloud — 100% Runs on Atlassian.
+- [Privacy Policy — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/privacy.html): Privacy Policy for ClearCycle for Jira Cloud.
+- [Security & Data Residency — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/security.html): Security architecture and data residency for ClearCycle for Jira Cloud.
+- [Support — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/support.html): Written support and troubleshooting for ClearCycle for Jira Cloud.
+- [Terms of Service — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/terms.html): Terms of Service for ClearCycle for Jira Cloud.
+
+## Frequently Asked Questions
+- **Does ClearCycle send Jira issue data to external servers?** No. ClearCycle runs 100% on Atlassian Forge inside Atlassian's cloud boundary with zero external network egress.
+- **Does ClearCycle exclude weekends and non-working hours?** Yes. ClearCycle supports configurable business-hours calendars so overnight and weekend hours do not inflate your cycle-time metrics.
+- **How much does ClearCycle cost?** ClearCycle is free for teams up to 10 Jira users and €1.50/user/month for larger teams.
