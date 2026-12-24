@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jira Cycle Time &amp; Bottleneck Review Template</title>
+  <meta name="description" content="Copyable Jira cycle time and bottleneck review template for engineering managers: weekly and sprint tables, thresholds and a 6-step workflow.">
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Pedro Carvalho">
+  <meta name="google-site-verification" content="v2spxX30j-b6AgqfJEBOlAKYv5u5RGlog5oxNXusThg" />
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ClearCycle for Jira Cloud">
+  <meta property="og:title" content="Jira Cycle Time &amp; Bottleneck Review Template">
+  <meta property="og:description" content="Copyable Jira cycle time and bottleneck review template for engineering managers: weekly and sprint tables, thresholds and a 6-step workflow.">
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html">
+  <meta property="og:image" content="https://dayinportugal-coder.github.io/clearcycle-jira/assets/screenshots/02-status-breakdown-analytics.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jira Cycle Time &amp; Bottleneck Review Template">
+  <meta name="twitter:description" content="Copyable Jira cycle time and bottleneck review template for engineering managers: weekly and sprint tables, thresholds and a 6-step workflow.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumbs { font-size: 13px; color: var(--text-muted); margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .breadcrumbs a { color: var(--text-secondary); }
+    .guide-meta { font-size: 13px; color: var(--text-muted); margin: -8px 0 24px; }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .faq-item.faq-item { }
+    details.faq-item { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; background: var(--bg); }
+    details.faq-item summary { font-weight: 600; cursor: pointer; color: var(--text); }
+    details.faq-item p { margin: 10px 0 0; color: var(--text-secondary); }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    .tpl { white-space: pre; }
+    pre.code-block { font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12.5px; background: var(--surface, #f4f5f7); border: 1px solid var(--border); border-radius: 6px; padding: 14px; overflow-x: auto; line-height: 1.5; color: var(--text); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Jira Cycle Time & Bottleneck Review Template for Engineering Managers",
+      "description": "Copyable Jira cycle time and bottleneck review template for engineering managers: weekly and sprint tables, thresholds and a 6-step workflow.",
+      "author": {
+        "@type": "Person",
+        "name": "Pedro Carvalho"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Day in Portugal",
+        "url": "https://dayinportugal-coder.github.io/"
+      },
+      "datePublished": "2026-12-24",
+      "dateModified": "2026-12-24",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Day in Portugal Hub",
+          "item": "https://dayinportugal-coder.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ClearCycle",
+          "item": "https://dayinportugal-coder.github.io/clearcycle-jira/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cycle Time Review Template",
+          "item": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should cycle time reviews use business hours or calendar hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use business hours for trends, because weekends and holidays otherwise make the same process look slower or faster depending on timing. Compare with calendar hours when you suspect work waits over weekends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why track P85 cycle time instead of the average?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The average is pulled up or down by outliers. P85 shows how long 85% of issues take, which is a more realistic line for delivery commitments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What share of time in one status counts as a bottleneck?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As a starting point, under 25% in a single waiting status is healthy, 25% to 40% deserves attention, and over 40% means new work will mostly lengthen the queue. Adjust after four weeks of data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should the template be filled in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weekly for the review table, and at the end of each sprint for the sprint table. Keeping both makes trends visible without extra meetings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the numbers come from in Jira?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From the issue changelog. ClearCycle reads status changes to compute Time in Status, P50/P85 cycle time, lead time and reopens, and exports them to CSV."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "How to run a weekly Jira cycle time review",
+      "description": "Copyable Jira cycle time and bottleneck review template for engineering managers: weekly and sprint tables, thresholds and a 6-step workflow.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Collect the numbers",
+          "text": "Pull P50/P85 cycle time, lead time, per-status time and reopens in business hours.",
+          "url": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html#step-1"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Compare with the 4-week median",
+          "text": "Look at the trend rather than one week.",
+          "url": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html#step-2"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Find the bottleneck status",
+          "text": "Check which status holds the largest share of active time.",
+          "url": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html#step-3"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "Look at reopened issues",
+          "text": "Note the reason for each issue reopened two or more times.",
+          "url": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html#step-4"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 5,
+          "name": "Agree on one change",
+          "text": "Pick one action with an owner and due date.",
+          "url": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html#step-5"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 6,
+          "name": "Check the result next week",
+          "text": "Record whether the bottleneck share moved.",
+          "url": "https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html#step-6"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span>ClearCycle</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Jira Cloud</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Live Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://dayinportugal-coder.github.io/">Hub</a> &rsaquo;
+      <a href="index.html">ClearCycle</a> &rsaquo;
+      <span>Cycle Time Review Template</span>
+    </nav>
+
+    <span class="badge info">Template</span>
+    <h1>Jira Cycle Time &amp; Bottleneck Review Template for Engineering Managers</h1>
+    <p class="guide-meta">Updated December 24, 2026 &middot; By Pedro Carvalho (Day in Portugal) &middot; 7 min read</p>
+
+    <p class="lead">A weekly cycle time review works best when the same table is filled in every time. This template gives engineering managers a weekly review table, a sprint review table, bottleneck thresholds and a short workflow to turn the numbers into one decision.</p>
+
+    <h2>Why a Fixed Review Template Helps</h2>
+    <p>Cycle time reviews drift when every sprint is discussed differently. A fixed table keeps the conversation on the same questions each week: how long work takes, where it waits, and what changed since last time. Copy the template below into Confluence, Notion or a spreadsheet.</p>
+
+    <h2>Weekly Cycle Time Review Template</h2>
+    <p>Fill one row per team or workflow. Use business hours so weekends do not distort the trend.</p>
+<table>
+<thead><tr><th>Metric</th><th>This week</th><th>Last week</th><th>4-week median</th><th>Target</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Issues completed</td><td></td><td></td><td></td><td>&mdash;</td><td></td></tr><tr><td>Cycle time P50 (business days)</td><td></td><td></td><td></td><td></td><td>Typical delivery time</td></tr><tr><td>Cycle time P85 (business days)</td><td></td><td></td><td></td><td></td><td>Realistic commitment line</td></tr><tr><td>Average lead time (business days)</td><td></td><td></td><td></td><td></td><td>Includes time before work starts</td></tr><tr><td>Top bottleneck status</td><td></td><td></td><td></td><td>&mdash;</td><td>Status with the largest share of active time</td></tr><tr><td>Share of time in bottleneck</td><td></td><td></td><td></td><td>&lt; 35%</td><td>See thresholds below</td></tr><tr><td>Issues reopened 2+ times</td><td></td><td></td><td></td><td>0 &ndash; 1</td><td>Quality or handoff signal</td></tr><tr><td>Work in progress (open issues)</td><td></td><td></td><td></td><td></td><td>Rising WIP usually precedes slower cycle time</td></tr>
+</tbody>
+</table>
+
+    <h3>Copyable plain-text version</h3>
+    <pre class="code-block tpl">WEEKLY CYCLE TIME REVIEW - Team: ________  Week: ________
+Issues completed:        ____   (last week ____)
+Cycle time P50:          ____ d (last week ____ d, 4-wk median ____ d)
+Cycle time P85:          ____ d (last week ____ d, 4-wk median ____ d)
+Average lead time:       ____ d
+Top bottleneck status:   ________   Share of active time: ____ %
+Issues reopened 2+ times: ____
+Work in progress:        ____
+Decision this week:      ______________________________
+Owner / due date:        ______________ / __________</pre>
+
+    <h2>Sprint Review Table</h2>
+<table>
+<thead><tr><th>Sprint</th><th>Committed</th><th>Completed</th><th>P50 cycle time</th><th>P85 cycle time</th><th>Slowest status</th><th>Carry-over issues</th><th>Main cause</th></tr></thead>
+<tbody>
+<tr><td>Sprint N-2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Sprint N-1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>Sprint N</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+    <h2>Bottleneck Thresholds</h2>
+    <p>These are starting points for discussion, not universal rules. Adjust them to your workflow after four weeks of data.</p>
+<table>
+<thead><tr><th>Signal</th><th>Healthy</th><th>Watch</th><th>Act</th></tr></thead>
+<tbody>
+<tr><td>Share of active time in one waiting status (review, QA, blocked)</td><td>Under 25%</td><td>25% &ndash; 40%</td><td>Over 40%: limit new work and fix the queue</td></tr><tr><td>P85 cycle time vs. 4-week median</td><td>Within 15%</td><td>15% &ndash; 40% higher</td><td>Over 40% higher: investigate before replanning capacity</td></tr><tr><td>Issues reopened 2+ times</td><td>0 &ndash; 5% of completed issues</td><td>5% &ndash; 10%</td><td>Over 10%: review acceptance criteria and test setup</td></tr><tr><td>Gap between calendar and business hours</td><td>Small</td><td>Moderate</td><td>Large: work often waits over weekends; check handoff timing</td></tr>
+</tbody>
+</table>
+
+    <h2>Step-by-Step Review Workflow</h2>
+    <ol>
+      <li id="step-1"><strong>Collect the numbers.</strong> Pull P50/P85 cycle time, lead time, per-status time and reopen counts for the period, in business hours. <a href="index.html">ClearCycle</a> shows these on the project page and exports them as CSV.</li>
+      <li id="step-2"><strong>Compare with the 4-week median.</strong> A single bad week matters less than a trend.</li>
+      <li id="step-3"><strong>Find the bottleneck status.</strong> Check which status holds the largest share of active time.</li>
+      <li id="step-4"><strong>Look at reopened issues.</strong> Open the issues with two or more reopens and note the reason for each bounce.</li>
+      <li id="step-5"><strong>Agree on one change.</strong> Pick a single action, such as a review SLA or smaller stories, with an owner and a due date.</li>
+      <li id="step-6"><strong>Check the result next week.</strong> Record whether the bottleneck share moved, and keep or drop the change.</li>
+    </ol>
+
+    <div class="callout">
+      <strong>Get the inputs in one export:</strong> the <a href="demo.html">ClearCycle demo</a> shows the CSV with cycle time, lead time, reopens and one column per status.
+    </div>
+
+
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>Should cycle time reviews use business hours or calendar hours?</summary>
+        <p>Use business hours for trends, because weekends and holidays otherwise make the same process look slower or faster depending on timing. Compare with calendar hours when you suspect work waits over weekends.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Why track P85 cycle time instead of the average?</summary>
+        <p>The average is pulled up or down by outliers. P85 shows how long 85% of issues take, which is a more realistic line for delivery commitments.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What share of time in one status counts as a bottleneck?</summary>
+        <p>As a starting point, under 25% in a single waiting status is healthy, 25% to 40% deserves attention, and over 40% means new work will mostly lengthen the queue. Adjust after four weeks of data.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How often should the template be filled in?</summary>
+        <p>Weekly for the review table, and at the end of each sprint for the sprint table. Keeping both makes trends visible without extra meetings.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where do the numbers come from in Jira?</summary>
+        <p>From the issue changelog. ClearCycle reads status changes to compute Time in Status, P50/P85 cycle time, lead time and reopens, and exports them to CSV.</p>
+      </details>
+    </div>
+
+    <h2>Related Resources</h2>
+    <div class="related-grid">
+      <div class="card">
+        <h3><a href="jira-time-in-status-comparison.html">Jira Time in Status Apps Compared</a></h3>
+        <p>ClearCycle vs. heavier Time in Status and BI add-ons.</p>
+      </div>
+      <div class="card">
+        <h3><a href="jira-cycle-time-lead-time-without-bi-tools.html">Track Jira Cycle &amp; Lead Time Without Paid BI Tools</a></h3>
+        <p>Step-by-step setup for P50/P85 cycle time from Jira changelogs.</p>
+      </div>
+      <div class="card">
+        <h3><a href="jira-cycle-time-vs-control-chart.html">Jira Control Chart Limitations vs Cycle Time Tracking</a></h3>
+        <p>Where the native Control Chart falls short.</p>
+      </div>
+      <div class="card">
+        <h3><a href="demo.html">ClearCycle Interactive Demo</a></h3>
+        <p>Toggle business and calendar hours, inspect reopens and export a sample CSV without installing anything.</p>
+      </div>
+      <div class="card">
+        <h3><a href="index.html">ClearCycle Overview &amp; Pricing (&euro;)</a></h3>
+        <p>Business-hours Time in Status, P50/P85 cycle time and bottlenecks on Atlassian Forge. Free up to 10 users.</p>
+      </div>
+      <div class="card">
+        <h3><a href="https://dayinportugal-coder.github.io/">Day in Portugal B2B App Hub</a></h3>
+        <p>Browse all Atlassian, monday.com and Google Sheets apps by Day in Portugal.</p>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>ClearCycle for Jira Cloud &middot; Built by Pedro Carvalho (Day in Portugal) &middot; 100% Runs on Atlassian</div>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="demo.html">Demo</a>
+        <a href="docs.html">Docs</a>
+        <a href="security.html">Security</a>
+        <a href="support.html">Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

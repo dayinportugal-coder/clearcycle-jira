@@ -9,7 +9,7 @@
 - **Website:** https://dayinportugal-coder.github.io/clearcycle-jira/
 - **Product Suite Hub:** https://dayinportugal-coder.github.io/
 - **Support & Contact:** dayinportugal@gmail.com
-- **Last Updated:** 2026-12-23
+- **Last Updated:** 2026-12-24
 
 ## Key Capabilities
 - Business-hours and 24/7 calendar Time in Status computed directly from Jira issue changelogs.
@@ -26,6 +26,10 @@
 - [Security & Data Residency — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/security.html): Security architecture and data residency for ClearCycle for Jira Cloud.
 - [Support — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/support.html): Written support and troubleshooting for ClearCycle for Jira Cloud.
 - [Terms of Service — ClearCycle for Jira Cloud](https://dayinportugal-coder.github.io/clearcycle-jira/terms.html): Terms of Service for ClearCycle for Jira Cloud.
+
+## Guides & Templates (High-Intent)
+- [Jira Time in Status Apps Compared: ClearCycle vs Heavy Add-ons](https://dayinportugal-coder.github.io/clearcycle-jira/jira-time-in-status-comparison.html): Compare ClearCycle with heavier Jira Time in Status and BI add-ons on business hours, Forge data residency, setup time and EUR pricing.
+- [Jira Cycle Time & Bottleneck Review Template](https://dayinportugal-coder.github.io/clearcycle-jira/jira-cycle-time-benchmark-template.html): Copyable weekly and sprint review tables, bottleneck thresholds and a step-by-step review workflow for engineering managers.
 
 ## Frequently Asked Questions
 - **Does ClearCycle send Jira issue data to external servers?** No. ClearCycle runs 100% on Atlassian Forge inside Atlassian's cloud boundary with zero external network egress.
