@@ -17,7 +17,8 @@ modules:
   jira:dashboardGadget:
     - key: clearcycle-dashboard-gadget
       title: ClearCycle Bottlenecks & Cycle Time
-      description: Live P50/P85 cycle time, lead time, and workflow bottleneck detection for Jira Cloud.
+      description: Live P50/P85 cycle time, lead time, and workflow bottleneck
+        detection for Jira Cloud.
       thumbnail: resource:clearcycle-assets;clearcycle-icon.svg
       resource: dashboard-gadget-ui
       render: native
@@ -44,4 +45,4 @@ app:
     enabled: true
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/48b1165e-50d5-4c5c-9a22-f3055bd34e1e
